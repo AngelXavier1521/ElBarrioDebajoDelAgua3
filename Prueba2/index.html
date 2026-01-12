@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>El Barrio Debajo Del Agua</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main id="app-container">
+        
+        <section id="inicio" class="tab-content active">
+            <h1 class="app-greeting">¡Bienvenido, Usuario!</h1>
+            
+            <div id="semaforo-banner" class="status-banner">
+                <span id="semaforo-text">SEMÁFORO: CARGANDO...</span>
+            </div>
+
+            <div class="weather-card">
+                <div class="weather-row">
+                    <div class="weather-loc">
+                        <span class="icon">📍</span>
+                        <div>
+                            <strong id="location">Chimalhuacán, MEX</strong>
+                            <p id="weather-desc">Soleado</p>
+                        </div>
+                    </div>
+                    <h2 id="temp">28°C</h2>
+                </div>
+            </div>
+
+            <button class="action-btn">
+                <span class="icon">🌐</span> Visualizar Atlas de Riesgo Local
+            </button>
+
+            <h3 class="section-title">🚨 Noticias Destacadas</h3>
+            <div class="swiper newsSwiper">
+                <div class="swiper-wrapper" id="news-wrapper"></div>
+            </div>
+
+            <h3 class="section-title">💡 Tips Rápidos de Seguridad</h3>
+            <div class="quick-tip-box">
+                <p id="current-quick-tip">Cargando protocolos de emergencia...</p>
+            </div>
+        </section>
+
+        <section id="ar-section" class="tab-content">
+            <h2 class="page-header">Atlas de Riesgo y Modelado</h2>
+            <p class="page-sub">Desliza para explorar escenarios. Toca la tarjeta para ver en RA.</p>
+            
+            <div class="swiper tinderSwiper">
+                <div class="swiper-wrapper" id="ar-cards-wrapper"></div>
+            </div>
+        </section>
+
+        <section id="guia" class="tab-content">
+            <h2 class="page-header">Guía de Seguridad</h2>
+            <div class="accordion">
+                <div class="acc-item">
+                    <input type="radio" name="acc" id="a1" checked>
+                    <label for="a1">Antes de la Inundación</label>
+                    <div class="acc-content"><ul id="list-before"></ul></div>
+                </div>
+                <div class="acc-item">
+                    <input type="radio" name="acc" id="a2">
+                    <label for="a2">Durante la Inundación</label>
+                    <div class="acc-content"><ul id="list-during"></ul></div>
+                </div>
+                <div class="acc-item">
+                    <input type="radio" name="acc" id="a3">
+                    <label for="a3">Después de la Inundación</label>
+                    <div class="acc-content"><ul id="list-after"></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="info" class="tab-content">
+            <h2 class="page-header">Acerca de la Aplicación</h2>
+            <div class="about-hero">
+                <span class="star-icon">★</span>
+                <h1>El Barrio Debajo Del Agua</h1>
+                <p>Versión 1.0.0 | Plataforma de Prevención</p>
+            </div>
+            <div class="about-text">
+                <h3>Objetivo del Proyecto</h3>
+                <p>Aumentar la conciencia sobre los riesgos de inundación utilizando Realidad Aumentada.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="android-nav">
+        <div class="nav-item active" onclick="changeTab('inicio', this)">
+            <div class="nav-icon">🏠</div><span>Inicio</span>
+        </div>
+        <div class="nav-item" onclick="changeTab('ar-section', this)">
+            <div class="nav-icon">👁️</div><span>Escenas AR</span>
+        </div>
+        <div class="nav-item" onclick="changeTab('guia', this)">
+            <div class="nav-icon">📋</div><span>Guía</span>
+        </div>
+        <div class="nav-item" onclick="changeTab('info', this)">
+            <div class="nav-icon">❓</div><span>Acerca</span>
+        </div>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

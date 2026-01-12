@@ -1,0 +1,100 @@
+:root {
+    --bg-app: #E3EEF6; /* Fondo claro como tus capturas */
+    --primary: #419D78; /* Verde semáforo */
+    --card-dark: #3E4C6B; /* El azul oscuro de tu paleta */
+    --text-dark: #253745;
+    --white: #FFFFFF;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-dark);
+    font-family: 'Roboto', sans-serif;
+    margin: 0; padding: 0;
+    overflow: hidden;
+}
+
+#app-container { height: 100vh; overflow-y: auto; padding: 20px; padding-bottom: 100px; }
+
+.tab-content { display: none; animation: fadeUp 0.3s ease; }
+.tab-content.active { display: block; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Elementos Natos */
+.app-greeting { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+
+.status-banner {
+    background-color: var(--primary);
+    color: white;
+    padding: 15px;
+    border-radius: 18px;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(65, 157, 120, 0.3);
+}
+
+.weather-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.weather-row { display: flex; justify-content: space-between; align-items: center; }
+.weather-loc { display: flex; align-items: center; gap: 10px; }
+
+.action-btn {
+    width: 100%;
+    background: #BCCCDC;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: 600;
+    color: #4A5C6A;
+    margin-bottom: 25px;
+}
+
+/* Noticias Swiper */
+.news-img-card {
+    width: 100%; height: 180px;
+    background: #ccc;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Tinder Cards */
+.tinderSwiper { width: 280px; height: 380px; margin-top: 30px; }
+.ar-card-native {
+    background: var(--card-dark);
+    border-radius: 25px;
+    height: 100%;
+    color: white;
+    padding: 20px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.ar-card-native img { width: 100%; filter: invert(1); margin-bottom: 20px; }
+
+/* Android Bottom Nav */
+.android-nav {
+    position: fixed; bottom: 0; width: 100%;
+    background: #D9E4EC;
+    display: flex; justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid #c9d6e0;
+}
+
+.nav-item { text-align: center; color: #555; font-size: 12px; }
+.nav-item.active { color: var(--text-dark); font-weight: bold; }
+.nav-icon { font-size: 20px; margin-bottom: 2px; }
+
+/* Acordeón Guía */
+.acc-item { background: #D9E4EC; margin-bottom: 10px; border-radius: 15px; overflow: hidden; }
+.acc-item label { display: block; padding: 15px; font-weight: bold; }
+.acc-content { max-height: 0; overflow: hidden; transition: 0.3s; padding: 0 15px; }
+.acc-item input:checked ~ .acc-content { max-height: 500px; padding: 15px; }
